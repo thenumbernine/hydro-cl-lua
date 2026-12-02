@@ -93,7 +93,7 @@ noZeroRowsInFlux = true by default.
 	technically this is "noZeroRowsInFluxJacobianEigensystem"
 
 useShift
-	
+
 	useShift = 'none'
 
 
@@ -206,7 +206,7 @@ so the breakdown of shift conditions ...
 	2.c) harmonic
 	- option for non-shifting-shift vs shifting-shift (_,t => _,0 = _,t - _,k β^k)
 	- option for parabolic (β^i_,t = ...) vs hyperbolic (β^i_,tt = ...)
-	
+
 
 
 	useShift = 'LagrangianCoordinates'
@@ -269,7 +269,7 @@ function Z4_2004Bona:init(args)
 	--]]
 
 	self.useShift = args.useShift or 'none'
-	
+
 	-- set to false to disable ρ, S_i, S^ij
 	self.useStressEnergyTerms = true
 
@@ -310,7 +310,7 @@ function Z4_2004Bona:init(args)
 	--if self.useShift ~= 'none' then
 	--	self.noZeroRowsInFlux = false
 	--end
-	
+
 	if not self.noZeroRowsInFlux then
 		-- skip α and γ_ij
 		self.numWaves = 31
@@ -323,7 +323,7 @@ function Z4_2004Bona:init(args)
 	-- only count int vars after the shifts have been added
 	self:cdefAllVarTypes(solver, self.consVars)	-- have to call before countScalars in eqn:init
 	self.numIntStates = HydroStruct.countScalars{vars=self.consVars}
-	
+
 	if not self.noZeroRowsInFlux then
 		assert(HydroStruct.countScalars{vars=fluxVars} == self.numWaves)
 	end
@@ -388,22 +388,22 @@ end
 function Z4_2004Bona:createInitState()
 	Z4_2004Bona.super.createInitState(self)
 	self:addGuiVars{
-		
+
 		-- from 2004 Bona et al, "A symmetry breaking..." eqn A.20
 		{name='m', value=2},
 
 		-- from 2005 Gundlach et al
 		{name='kappa1', value=0},
 		{name='kappa2', value=0},
-	
+
 		-- convergence between finite-difference of log(α)_,i and a_i
 		{name='a_convCoeff', value=0},
-		
+
 		-- convergence between finite-difference of 1/2 γ_ij,k and d_kij
 		{name='d_convCoeff', value=0},
 
 		{name='dissipationCoeff', value=cmdline.dissipationCoeff or 0},
-	
+
 		--{name='alphaMin', value=1e-7},
 		{name='alphaMin', value=-math.huge},
 
@@ -413,7 +413,7 @@ function Z4_2004Bona:createInitState()
 		-- so until then, just add shift vars no matter what ...
 		-- convergence between finite-difference of 1/2 γ_ij,k and d_kij
 		{name='b_convCoeff', value=0},
-	
+
 		-- manual/offline convergence of Hamiltonian constraint wrt K_ij
 		{name='minimize_H_K_lambda', value=1},
 	}
@@ -451,7 +451,7 @@ Z4_2004Bona.predefinedDisplayVars = {
 	'U log(sqrt(gamma))_,i mag',
 	'U Gamma^i mag',
 --]]
---[[	
+--[[
 	'U H',
 	'U M_u mag',
 	'U volume',
@@ -536,7 +536,7 @@ H =
 
 	=
 	+ K^i_a K^j_b δ^k_c ε^abc ε_ijk  / 3
-	
+
 
 	+ R
 	- 16 π ρ
@@ -546,7 +546,7 @@ H =
 	.5 *
 ]]		},
 --]=]
-	
+
 		-- Γ^i = Γ^ij_j = d_j^ji + d_j^ji - d^ij_j = 2 e^i - d^i
 		{
 			name = 'Gamma^i',
@@ -691,7 +691,7 @@ value.vreal3s3 = H_ll;
 	shift-less gravity only
 	gravity with shift is much more complex
 	TODO add shift influence (which is lengthy)
-	
+
 	u'^u = -Γg^u_ab u^a u^b
 		spatial-only:
 	u'^i = -Γg^i_ab u^a u^b
@@ -703,7 +703,7 @@ value.vreal3s3 = H_ll;
 		- Γg^i_jk u^j u^k
 
 		using the definition of the 4-connection in terms of ADM vars:
-	
+
 	u'^i =
 		- (u^t)^2 (
 			+ β^i / α (-α_,t - β^l α_,l + β^l β^m K_lm)
@@ -746,7 +746,7 @@ value.vreal3s3 = H_ll;
 		- u^j u^k Γγ^i_jk				-- shift-less
 
 		replace 1st-derivative hyperbolic state-variables α_,i = α a_i and β^i_,j = b^i_j and B^i = β^i_,t
-	
+
 	u'^i =
 			space derivatives:
 		- (u^t)^2 α^2 γ^im a_m			-- shift-less
@@ -773,16 +773,16 @@ value.vreal3s3 = H_ll;
 	u'^i =
 			shift-less:
 		- α^2 γ^im a_m
-			
+
 			shift vars:
 		+ β^i (β^l a_l)
 		- β^i (K_lm β^l β^m / α)
-		
+
 		+ 2 α K^i_l β^l
 		- β^l b^i_l
-		
+
 		- Γγ^i_lm β^l β^m
-		
+
 		+ β^i α_,t / α
 		- β^i_,t
 
@@ -1050,7 +1050,7 @@ function Z4_2004Bona:updateGUI()
 		if not solver.Z4_minimize_H_K_KernelObj then
 			solver.Z4_minimize_H_K_KernelObj = solver.solverProgramObj:kernel(self.symbols.minimize_H_K)
 		end
-		
+
 		solver:constrainU()		-- make sure U->H is up to date
 		solver:boundary()
 		solver.Z4_minimize_H_K_KernelObj(

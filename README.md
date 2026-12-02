@@ -1,6 +1,6 @@
-# Computational Physics Solver in OpenCL and LuaJIT
+[![BuyMeACoffee](https://img.shields.io/badge/BuyMeA-Coffee-tan.svg)](https://buymeacoffee.com/thenumbernine)<br>
 
-[![Donate via Stripe](https://img.shields.io/badge/Donate-Stripe-green.svg)](https://buy.stripe.com/00gbJZ0OdcNs9zi288)<br>
+# Computational Physics Solver in OpenCL and LuaJIT
 
 ### About:
 
@@ -22,7 +22,7 @@ hydro-cl-lua has been maintained and developed by me, Christopher Moore.
 - various boundary conditions
 - integrators: Forward Euler, several Runge-Kutta and Runge-Kutta TVD, and implicit linearized GMRES on the GPU
 - GUI-driven everything.  no more restarting the program to switch solvers or initial conditions.
-- Euler equations from Toro's book (with some modifications for curvilinear coordinate systems) 
+- Euler equations from Toro's book (with some modifications for curvilinear coordinate systems)
 - Maxwell equations from Trangenstein's book with poisson solver constraints
 - Maxwell equations with GLM from 2000 Munz
 - ideal MHD from Stone et al 2008
@@ -33,7 +33,7 @@ hydro-cl-lua has been maintained and developed by me, Christopher Moore.
 - numerical relativity via finite difference BSSNOK (Baumgarte & Shapiro 2010)
 - self-gravitation for some schemes (Euler equations)
 - Z4c from Cao, Hilditch 2011
-- nonlinear Schrodinger equation from Colliander, Simpso, Sulem "Numerical Simulations of the Energy-Supercritical nonlinear Schrodinger equation" 2010 
+- nonlinear Schrodinger equation from Colliander, Simpso, Sulem "Numerical Simulations of the Energy-Supercritical nonlinear Schrodinger equation" 2010
 - Modular system.  Integrators go in the 'int' folder.  Schemes go in the 'solver' folder.  Equations go in the 'eqn' folder.  The idea is that you can mix and match as you choose, provided the functionality matches up.
 
 ### Example Videos:
@@ -77,7 +77,7 @@ Then [Hydro](https://github.com/thenumbernine/Hydrodynamics), a C++/multithread 
 
 Then [HydroGPU](https://github.com/thenumbernine/HydrodynamicsGPU), a OpenCL version of Hydro.
 
-Then I added Lua script config. 
+Then I added Lua script config.
 
 Then the Lua got out of hand until the C++ was doing nothing but managing strings.
 
@@ -91,11 +91,11 @@ Also along the way I developed an unstructured mesh solver in [pure lua](https:/
 
 ### TODO:
 - ADM3D with shift as a hyperbolic conservation law system
-- ADM3D (and BSSNOK, and any other GR solver) for minimal-distortion elliptical shift solved as a Poisson equation -- which doesn't require extra time-iterating variables. 
+- ADM3D (and BSSNOK, and any other GR solver) for minimal-distortion elliptical shift solved as a Poisson equation -- which doesn't require extra time-iterating variables.
 - GR horizon tracking / moving puncture
 - FOBSSN would be nice.  Something with the analytic stability of BSSN and the algorithmic stability of finite-volume.
 - Z4 2008 Alcubierre implementation (I have the eigenvectors in 'numerical relativity codegen/run.lua') vs 2008 Yano (in 'numerical relativity codegen/verify 2008 yano')
-- Implement eigen-stuff code in SRHD so that PLM can work 
+- Implement eigen-stuff code in SRHD so that PLM can work
 - PLM for Euler-Burgers
 - Any kind of slope extrapolation for finite-difference solvers? (BSSN and Z4c)
 - PPM
@@ -126,8 +126,8 @@ Also along the way I developed an unstructured mesh solver in [pure lua](https:/
 ### Sources:
 
 * Hydrodynamics:
-	* Duellemond, 2009. Lecture on Hydrodynamics II http://www.mpia-hd.mpg.de/homes/dullemon/lectures/hydrodynamicsII/ 
-	* Masatsuka, I Do Like CFD.  http://www.cfdbooks.com/cfdcodes.html 
+	* Duellemond, 2009. Lecture on Hydrodynamics II http://www.mpia-hd.mpg.de/homes/dullemon/lectures/hydrodynamicsII/
+	* Masatsuka, I Do Like CFD.  http://www.cfdbooks.com/cfdcodes.html
 	* Toro, Eleuterio F. Riemann Solvers and Numerical Methods for Fluid Dynamics - A Practical Introduction. Springer, Germany, 1999. 2nd Edition.
 	* http://people.nas.nasa.gov/~pulliam/Classes/New_notes/euler_notes.pdf
 * Flux Limiters:
@@ -167,7 +167,7 @@ Also along the way I developed an unstructured mesh solver in [pure lua](https:/
 * MHD initial conditions:
 	* Brio, M. & C.C. Wu, "An Upwind Differencing Scheme for the Equations of Ideal Magnetohydrodynamics", Journal of Computational Physics, 75, 400-422 (1988). The test is described in Section V.
 * Runge Kutta & TVD RK:
-	* https://en.wikipedia.org/wiki/List_of_Runge%E2%80%93Kutta_methods#Classic_fourth-order_method	
+	* https://en.wikipedia.org/wiki/List_of_Runge%E2%80%93Kutta_methods#Classic_fourth-order_method
 	* http://www.ams.org/journals/mcom/1998-67-221/S0025-5718-98-00913-2/S0025-5718-98-00913-2.pdf
 	* 1996 Jiang, Shu, "Efficient Implementation of Weighted ENO Schemes"
 * OpenCL reduce:
