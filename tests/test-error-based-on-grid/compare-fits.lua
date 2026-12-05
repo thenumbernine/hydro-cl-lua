@@ -35,7 +35,7 @@ for i=1,#imgs-1 do
 	for y=0,hw-1 do
 		for x=0,hh-1 do
 			local vhi = calcValue(hi,x,y)
-			local vlo = calcValue(lo, bit.rshift(x,1)+numghost, bit.rshift(y,1)+numghost)
+			local vlo = calcValue(lo, (x >> 1) + numghost, (y >> 1) + numghost)
 			local diff = vhi - vlo
 			diffnorm = diffnorm + diff * diff
 		end

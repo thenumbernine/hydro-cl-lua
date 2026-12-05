@@ -484,7 +484,7 @@ function SolverBase:getIdent()
 	local chs = range(len):mapi(function() return 0 end)
 	for i=1,#configStr do
 		local j = (i-1)%len+1
-		chs[j] = bit.bxor(chs[j], configStr:sub(i,i):byte())
+		chs[j] = chs[j] ~ configStr:sub(i,i):byte()
 	end
 	self.ident = chs
 		:sub(1, math.min(len, #configStr))

@@ -84,9 +84,9 @@ local singles = {
 }
 -- [[ combine all singles that do not share an edge in common
 local function neighbor(corner, corner2)
-	return corner == bit.bxor(corner2, 1)
-		or corner == bit.bxor(corner2, 2)
-		or corner == bit.bxor(corner2, 4)
+	return corner == corner2 ~ 1
+		or corner == corner2 ~ 2
+		or corner == corner2 ~ 4
 end
 for corner=0,6 do
 	for corner2=corner+1,7 do
@@ -201,7 +201,7 @@ local quads = {
 edgesForInside = table(edgesForInside, quads)
 
 for _,k in ipairs(table.keys(edgesForInside)) do
-	edgesForInside[bit.band(0xff, bit.bnot(k))] = reverse(edgesForInside[k])
+	edgesForInside[0xff & ~k] = reverse(edgesForInside[k])
 end
 
 --[[
@@ -254,7 +254,7 @@ function Draw3DIso:showDisplayVar(var)
 				for corner=0,7 do
 					local cornerOfs = ofs
 					for n=0,2 do
-						if bit.band(bit.rshift(corner, n), 1) == 1 then
+						if (corner >> n) & 1 == 1 then
 							cornerOfs = cornerOfs + solver.stepSize.s[n]
 						end
 					end
@@ -275,20 +275,20 @@ function Draw3DIso:showDisplayVar(var)
 						local inside = 0
 						for corner=0,7 do
 							if cornerValues[corner] > isoValue then
-								inside = bit.bor(inside, bit.lshift(1, corner))
+								inside = inside | (1 << corner)
 							end
 						end
 
 						-- now for each 0/1 pair along each edge, calculate the fractions based on the fractions of values across corners
 						for corner=0,6 do
 							for n=0,2 do
-								local sign = bit.band(bit.rshift(corner, n), 1) == 0 and 1 or -1
-								local nextCorner = bit.bxor(corner, bit.lshift(1, n))
+								local sign = (corner >> n) & 1 == 0 and 1 or -1
+								local nextCorner = corner ~ (1 << n)
 								if nextCorner > corner then
 									--v.x, v.y, v.z = i, j, k
 									local v = vec3d(i,j,k)
 									for m=0,2 do
-										if bit.band(corner, bit.lshift(1,m)) ~= 0 then
+										if corner & (1 << m) ~= 0 then
 											v.s[m] = v.s[m] + 1
 										end
 									end
@@ -296,7 +296,7 @@ function Draw3DIso:showDisplayVar(var)
 									local frac = (isoValue - cornerValues[corner]) / (cornerValues[nextCorner] - cornerValues[corner])
 									v.s[n] = v.s[n] + sign * frac
 
-									local twoCornerIndex = bit.bor(bit.lshift(1, corner), bit.lshift(1, nextCorner))
+									local twoCornerIndex = (1 << corner) | (1 << nextCorner)
 									local edge = edgeForTwoCorners[twoCornerIndex]
 									edgeVtxs[edge] = v
 								end

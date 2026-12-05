@@ -709,7 +709,7 @@ local initConds = table{
 					))
 				local k =
 					self.dim == 3
-					and (self.numGhost + bit.rshift(self.sizeWithoutBorder.z, 1))
+					and (self.numGhost + (self.sizeWithoutBorder.z >> 1))
 					or 0
 
 				-- write just this cell

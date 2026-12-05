@@ -1198,10 +1198,10 @@ end
 
 -- ok technically this is 32-bit tbgr, msb to lsb.  t for transparency instead of a for alpha.
 local function rgb(x)
-	local b = bit.band(0xff, x)
-	local g = bit.band(0xff, bit.rshift(x, 8))
-	local r = bit.band(0xff, bit.rshift(x, 16))
-	local o = bit.band(0xff, bit.rshift(x, 24))
+	local b = 0xff & x
+	local g = 0xff & (x >> 8)
+	local r = 0xff & (x >> 16)
+	local o = 0xff & (x >> 24)
 	return {r/0xff, g/0xff, b/0xff, 1-o/0xff}
 end
 
@@ -1751,7 +1751,7 @@ end
 
 	if self.targetSystem == 'console' then return end
 
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 
 
 	-- [[ TODO FIXME temp hack for composite solvers
